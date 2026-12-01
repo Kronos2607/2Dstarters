@@ -18,13 +18,13 @@ EditorBuildSettings:
     path: Assets/PlatformerStarter/Scenes/Platformer_Level2.unity
     guid: a1e0e5c59849a842397c265c744d8cd4
   - enabled: 1
-    path: Assets/TopDownStarter/Scenes/TopDown_MainMenu.unity
+    path: Assets/TopDownStarter2/Scenes/TopDown_MainMenu.unity
     guid: ca6d41cfaf0eb4d1e9a1b3d190c7e0d5
   - enabled: 1
-    path: Assets/TopDownStarter/Scenes/TopDown_Meadow.unity
+    path: Assets/TopDownStarter2/Scenes/TopDown_Meadow.unity
     guid: 2dac65a2256945a89b51a9f426776938
   - enabled: 1
-    path: Assets/TopDownStarter/Scenes/TopDown_Lake.unity
+    path: Assets/TopDownStarter2/Scenes/TopDown_Lake.unity
     guid: 1e5952355291166b1925d6d46db3bd8f
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}

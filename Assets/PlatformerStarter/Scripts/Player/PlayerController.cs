@@ -1,4 +1,4 @@
-// Runs and jumps the player with a Rigidbody2D and the Input System. It has:
+                                 // Runs and jumps the player with a Rigidbody2D and the Input System. It has:
 //   - a ground check (a small circle at the feet),
 //   - variable jump height: let go of Jump early for a small hop,
 //   - faster falling, so jumps feel snappy rather than floaty,
