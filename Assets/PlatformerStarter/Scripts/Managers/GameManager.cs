@@ -12,11 +12,11 @@ namespace PlatformerStarter
         public static GameManager Instance { get; private set; }
 
         // Serialized so you can watch it change in the Inspector while playing.
-        [SerializeField] private int coins;
+        [SerializeField] private int Hearts;
 
-        public int Coins
+        public int hearts
         {
-            get { return coins; }
+            get { return Hearts; }
         }
 
         private void Awake()
@@ -35,15 +35,15 @@ namespace PlatformerStarter
             DontDestroyOnLoad(gameObject);
         }
 
-        public void AddCoins(int amount)
+        public void AddHearts(int amount)
         {
-            coins = coins + amount;
+            Hearts = Hearts + amount;
         }
 
         // Back to zero for a new game (the main menu's Play button calls this).
-        public void ResetCoins()
+        public void ResetHearts()
         {
-            coins = 0;
+            Hearts = 0;
         }
     }
 }

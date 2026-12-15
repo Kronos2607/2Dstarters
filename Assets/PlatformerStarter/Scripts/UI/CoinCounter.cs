@@ -14,7 +14,12 @@ namespace PlatformerStarter
             {
                 return;
             }
-            coinText.text = "Hearts: " + GameManager.Instance.Coins;
+            HeartText.text = "Hearts: " + GameManager.Instance.hearts;
+        }
+
+        private class HeartText
+        {
+            internal static string text;
         }
     }
 }

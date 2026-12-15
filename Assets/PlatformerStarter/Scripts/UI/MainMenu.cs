@@ -12,7 +12,7 @@ namespace PlatformerStarter
         {
             AudioManager.Instance.PlaySound(clickSound);
             // A new game starts with no coins.
-            GameManager.Instance.ResetCoins();
+            GameManager.Instance.ResetHearts();
             SceneLoader.Instance.LoadScene(firstLevelName);
         }
 

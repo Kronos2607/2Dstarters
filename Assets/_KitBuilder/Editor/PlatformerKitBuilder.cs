@@ -181,7 +181,7 @@ public static class PlatformerKitBuilder
         var coinTrigger = coin.AddComponent<CircleCollider2D>();
         coinTrigger.isTrigger = true;
         coinTrigger.radius = 0.35f;
-        var coinScript = coin.AddComponent<Coin>();
+        var coinScript = coin.AddComponent<Heart>();
         KitHelpers.Set(coinScript, "collectSound", AssetDatabase.LoadAssetAtPath<AudioClip>(Sfx + "GS2_Item_Acquire_1.ogg"));
         coinPrefab = KitHelpers.SavePrefab(coin, PrefabFolder);
 
@@ -217,8 +217,8 @@ public static class PlatformerKitBuilder
         var coinText = KitHelpers.Text("Coin Text", hudBox, new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(280, 80), "Coins: 0", 48, TextAlignmentOptions.Left);
         var hintBox = KitHelpers.Panel("Pause Hint Box", canvas, new Vector2(1f, 1f), new Vector2(-140, -50), new Vector2(220, 60));
         KitHelpers.Text("Pause Hint", hintBox, new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(200, 60), "Esc: Pause", 30, TextAlignmentOptions.Center);
-        canvas.gameObject.AddComponent<CoinCounter>();
-        KitHelpers.Set(canvas.GetComponent<CoinCounter>(), "coinText", coinText);
+        canvas.gameObject.AddComponent<HeartCounter>();
+        KitHelpers.Set(canvas.GetComponent<HeartCounter>(), "coinText", coinText);
 
         var panel = KitHelpers.UiRect("Pause Panel", canvas, Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero);
         panel.gameObject.AddComponent<Image>().color = new Color(0f, 0f, 0f, 0.6f);
