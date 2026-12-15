@@ -1,4 +1,4 @@
-                                 // Runs and jumps the player with a Rigidbody2D and the Input System. It has:
+// Runs and jumps the player with a Rigidbody2D and the Input System. It has:
 //   - a ground check (a small circle at the feet),
 //   - variable jump height: let go of Jump early for a small hop,
 //   - faster falling, so jumps feel snappy rather than floaty,
@@ -6,6 +6,7 @@
 //   - jump buffering: pressing Jump just before landing still jumps,
 //   - a double jump: one extra jump in the air (Extra Jumps 0 turns it off, 2 gives a triple jump).
 // Input is read in Update (every frame) and the body is moved in FixedUpdate (every physics step).
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -18,6 +19,7 @@ namespace PlatformerStarter
 
         [Header("Jumping")]
         [SerializeField] private float jumpSpeed = 15f;
+        [SerializeField] private float jumpBack = 15f;
         // Upward speed is multiplied by this when Jump is let go (1 = always full height).
         [SerializeField] private float jumpCutMultiplier = 0.5f;
         // More gravity coming down than going up.
@@ -31,7 +33,9 @@ namespace PlatformerStarter
         [SerializeField] private int extraJumps = 1;
 
         [Header("Ground Check")]
-        [SerializeField] private Transform groundCheck;
+        [SerializeField]
+        private
+            Transform groundCheck;
         [SerializeField] private float groundCheckRadius = 0.2f;
         // Which layers count as ground. Everything to start with; the player's own collider is skipped.
         [SerializeField] private LayerMask groundLayers = ~0;
@@ -50,6 +54,7 @@ namespace PlatformerStarter
         private bool jumpPressed;
         private bool jumpReleased;
         private bool isGrounded;
+        private bool isWalled;
         private int extraJumpsLeft;
 
         // Count down from coyoteTime / jumpBufferTime. Below zero means "no longer allowed".
@@ -141,6 +146,23 @@ namespace PlatformerStarter
                     AudioManager.Instance.PlaySound(jumpSound);
                 }
             }
+            else if (wantsToJump && CheckWall())
+            {
+                // Debug.Log("FOR THE WALLS");
+
+                // Wall Jump: a jump that springs off a wall 
+                velocity.y = jumpSpeed;
+               
+                jumpBufferCounter = -1f;
+                if (AudioManager.Instance != null)
+                {
+                    AudioManager.Instance.PlaySound(doubleJumpSound);
+                }
+                if (playerAnimator != null)
+                {
+                    playerAnimator.RestartJumpAnimation();
+                }
+            }
             else if (wantsToJump && extraJumpsLeft > 0)
             {
                 // Double jump: a jump in the air uses up one extra jump until we land again.
@@ -156,6 +178,7 @@ namespace PlatformerStarter
                     playerAnimator.RestartJumpAnimation();
                 }
             }
+
 
             // Variable jump height: letting go of Jump while still going up cuts the jump short.
             if (jumpReleased && velocity.y > 0f)
@@ -200,7 +223,26 @@ namespace PlatformerStarter
                 isGrounded = true;
             }
         }
+        // Returns true or false using solid collider
+        private bool CheckWall()
+        {
 
+            isWalled = false;
+            Collider2D[] hits = Physics2D.OverlapCircleAll(transform.position, 0.9f, groundLayers);
+            foreach (Collider2D hit in hits)
+            {
+
+                // Checking for Tags for wall jump spots
+                if (hit.gameObject.CompareTag("Wall Jump Point"))
+                {
+
+                    isWalled = true;
+                }
+
+
+            }
+            return isWalled;
+        }
         // Draws the ground check in the Scene view when the player is selected: green on the ground, red in the air.
         private void OnDrawGizmosSelected()
         {

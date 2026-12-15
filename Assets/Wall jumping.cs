@@ -18,7 +18,7 @@ public class Walljumping : MonoBehaviour
     {
         if (Input.GetKeyDown(KeyCode.Space) && isNearWall) 
         {
-            rb.velocity = new Vector2(rb.velocity.x, jumpForce);
+            rb.linearVelocity = new Vector2(rb.linearVelocity.x, jumpForce);
         }
     }
 
