@@ -9120,6 +9120,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Well Portal
       objectReference: {fileID: 0}
+    - target: {fileID: 3968156066304239539, guid: b3440513174c95221a8c00a114bfaf76, type: 3}
+      propertyPath: reachedSound
+      value: 
+      objectReference: {fileID: 8300000, guid: f2324e56654b3bc41a919552cfa610cf, type: 3}
     - target: {fileID: 4951951750759313284, guid: b3440513174c95221a8c00a114bfaf76, type: 3}
       propertyPath: m_LocalPosition.x
       value: 111.42
@@ -9182,6 +9186,14 @@ PrefabInstance:
       value: 15
       objectReference: {fileID: 0}
     - target: {fileID: 3830381699059270095, guid: 04e761b2b788f0640964dfb7febb398c, type: 3}
+      propertyPath: jumpSound
+      value: 
+      objectReference: {fileID: 8300000, guid: 5dc9e8c286c21d64ab4cf9e609765b48, type: 3}
+    - target: {fileID: 3830381699059270095, guid: 04e761b2b788f0640964dfb7febb398c, type: 3}
+      propertyPath: doubleJumpSound
+      value: 
+      objectReference: {fileID: 8300000, guid: 5dc9e8c286c21d64ab4cf9e609765b48, type: 3}
+    - target: {fileID: 3830381699059270095, guid: 04e761b2b788f0640964dfb7febb398c, type: 3}
       propertyPath: normalGravityScale
       value: 5
       objectReference: {fileID: 0}
@@ -9189,9 +9201,13 @@ PrefabInstance:
       propertyPath: m_Name
       value: Fang
       objectReference: {fileID: 0}
+    - target: {fileID: 5587650686451304871, guid: 04e761b2b788f0640964dfb7febb398c, type: 3}
+      propertyPath: hurtSound
+      value: 
+      objectReference: {fileID: 8300000, guid: ff488e200cebaa24b8f08d7ebe188a47, type: 3}
     - target: {fileID: 6146331675315295941, guid: 04e761b2b788f0640964dfb7febb398c, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 4.28216
+      value: 4.2
       objectReference: {fileID: 0}
     - target: {fileID: 6146331675315295941, guid: 04e761b2b788f0640964dfb7febb398c, type: 3}
       propertyPath: m_LocalPosition.y
@@ -9232,10 +9248,7 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 5542509289549223824, guid: 04e761b2b788f0640964dfb7febb398c, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 2108534004}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 04e761b2b788f0640964dfb7febb398c, type: 3}
 --- !u!4 &871641166 stripped
 Transform:
@@ -18139,6 +18152,26 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 370502398127632799, guid: bf5044a823f801da097cbd93e6024cea, type: 3}
+      propertyPath: m_Resource
+      value: 
+      objectReference: {fileID: 8300000, guid: 2729ada0fadfc564985799fb13b157c4, type: 3}
+    - target: {fileID: 370502398127632799, guid: bf5044a823f801da097cbd93e6024cea, type: 3}
+      propertyPath: OutputAudioMixerGroup
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 1163767891992173609, guid: bf5044a823f801da097cbd93e6024cea, type: 3}
+      propertyPath: startingMusic
+      value: 
+      objectReference: {fileID: 8300000, guid: 2729ada0fadfc564985799fb13b157c4, type: 3}
+    - target: {fileID: 2448035197487809600, guid: bf5044a823f801da097cbd93e6024cea, type: 3}
+      propertyPath: m_Resource
+      value: 
+      objectReference: {fileID: 8300000, guid: 2729ada0fadfc564985799fb13b157c4, type: 3}
+    - target: {fileID: 2448035197487809600, guid: bf5044a823f801da097cbd93e6024cea, type: 3}
+      propertyPath: m_PlayOnAwake
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 4564109238977175234, guid: bf5044a823f801da097cbd93e6024cea, type: 3}
       propertyPath: m_Name
       value: AudioManager
@@ -18747,27 +18780,6 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 1, y: 26}
   m_EdgeRadius: 0
---- !u!1 &2108534003 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 5542509289549223824, guid: 04e761b2b788f0640964dfb7febb398c, type: 3}
-  m_PrefabInstance: {fileID: 822804053}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &2108534004
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2108534003}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c45a1d2c23e3eaa4b90d5d01089f1a4b, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Walljumping
-  jumpForce: 10
-  wallLayer:
-    serializedVersion: 2
-    m_Bits: 8
 --- !u!1001 &467494154090792816
 PrefabInstance:
   m_ObjectHideFlags: 0

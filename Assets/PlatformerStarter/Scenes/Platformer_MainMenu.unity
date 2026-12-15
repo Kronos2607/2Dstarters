@@ -909,7 +909,7 @@ Camera:
   far clip plane: 1000
   field of view: 60
   orthographic: 1
-  orthographic size: 5.625
+  orthographic size: 7.03125
   m_Depth: 0
   m_CullingMask:
     serializedVersion: 2
@@ -2933,6 +2933,22 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 370502398127632799, guid: bf5044a823f801da097cbd93e6024cea, type: 3}
+      propertyPath: m_Resource
+      value: 
+      objectReference: {fileID: 8300000, guid: 2729ada0fadfc564985799fb13b157c4, type: 3}
+    - target: {fileID: 1163767891992173609, guid: bf5044a823f801da097cbd93e6024cea, type: 3}
+      propertyPath: startingMusic
+      value: 
+      objectReference: {fileID: 8300000, guid: 2729ada0fadfc564985799fb13b157c4, type: 3}
+    - target: {fileID: 2448035197487809600, guid: bf5044a823f801da097cbd93e6024cea, type: 3}
+      propertyPath: m_Resource
+      value: 
+      objectReference: {fileID: 8300000, guid: 2729ada0fadfc564985799fb13b157c4, type: 3}
+    - target: {fileID: 2448035197487809600, guid: bf5044a823f801da097cbd93e6024cea, type: 3}
+      propertyPath: m_PlayOnAwake
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 4564109238977175234, guid: bf5044a823f801da097cbd93e6024cea, type: 3}
       propertyPath: m_Name
       value: AudioManager
