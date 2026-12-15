@@ -14,7 +14,7 @@ GameObject:
   - component: {fileID: 8773779578831383608}
   - component: {fileID: 5180216543079315373}
   m_Layer: 0
-  m_Name: Coin
+  m_Name: Heart
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

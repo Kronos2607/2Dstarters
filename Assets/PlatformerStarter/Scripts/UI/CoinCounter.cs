@@ -1,10 +1,10 @@
-// Shows the GameManager's coins on the screen (the HUD in each level).
+// Shows the GameManager's Hearts on the screen (the HUD in each level).
 using TMPro;
 using UnityEngine;
 
 namespace PlatformerStarter
 {
-    public class CoinCounter : MonoBehaviour
+    public class HeartCounter : MonoBehaviour
     {
         [SerializeField] private TMP_Text coinText;
 
@@ -14,7 +14,7 @@ namespace PlatformerStarter
             {
                 return;
             }
-            coinText.text = "Coins: " + GameManager.Instance.Coins;
+            coinText.text = "Hearts: " + GameManager.Instance.Coins;
         }
     }
 }
